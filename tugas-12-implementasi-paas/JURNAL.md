@@ -40,11 +40,23 @@
 - https://alifrifqipratama.pythonanywhere.com
 - https://alifrifqipratama.pythonanywhere.com/health
 
+## Verifikasi Akhir & Final QA (Tahap 4 — Orang 4)
+- **Pelaksana:** Muhammad Chaesar Pratama (103072400119)
+- **Uji ulang URL publik (30 Desember 2026):**
+  - `GET https://alifrifqipratama.pythonanywhere.com/` → `HTTP 200 OK` (menampilkan judul tugas, nama & NIM keempat anggota Kelompok FoodGo, waktu server `2026-12-30 10:10:41`, dan tautan `/health`).
+  - `GET https://alifrifqipratama.pythonanywhere.com/health` → `HTTP 200 OK` (`status: "ok"`, `service: "foodgo-paas-flask"`, `kelompok`, dan `timestamp`).
+- **QA berkas & bukti:**
+  - `app/app.py` bebas dari `# TODO` sisa; `app/requirements.txt` mengunci `flask==3.0.3` dan `gunicorn==22.0.0`; tidak ada folder `venv/` yang ikut ter-commit.
+  - Seluruh bukti `01-uji-lokal.png` s.d. `04-app-live.png` tersedia dan dapat dibaca (catatan: `02-dashboard-config.png` merupakan konfigurasi Render saat percobaan awal sebelum beralih ke PythonAnywhere karena kartu kredit, sedangkan `03-build-log.png` dan `04-app-live.png` menunjukkan proses instalasi & aplikasi live di PythonAnywhere).
+  - Seluruh Analisis 1–3 dan Tabel Kontribusi Kelompok telah lengkap di `README.md`, tanpa placeholder tersisa di `README.md` maupun `JURNAL.md`.
+  - Keempat anggota tercatat di `git log` dan rilis akhir ditandai dengan tag `tugas-12-submit`.
+
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| 2026-12-25 | Antigravity (Gemini) | "Bantu orientasi pengerjaan Tahap 1 (Orang 1) Tugas 12 sesuai pembagian tugas: struktur implementasi route Flask `/` dan `/health`, uji lokal `venv`, dan checklist handoff ke Orang 2" | Memberikan panduan urutan pengerjaan Tahap 1, contoh struktur respons HTML/JSON untuk endpoint Flask yang kompatibel dengan PaaS (`PORT` env var & `0.0.0.0`), serta checklist verifikasi `venv` dan bukti uji lokal | Menyesuaikan `NAMA_KELOMPOK`, format respons `/` dan `/health` di `app/app.py`, melakukan instalasi `venv` dan pengujian langsung di `http://localhost:5000` pada mesin `Asus17`, mengambil bukti `bukti/01-uji-lokal.png`, serta mencatat hasil dan kendala aktual di `JURNAL.md` |
+| 2026-12-25 | Gemini | "Bantu orientasi pengerjaan Tahap 1 (Orang 1) Tugas 12 sesuai pembagian tugas: struktur implementasi route Flask `/` dan `/health`, uji lokal `venv`, dan checklist handoff ke Orang 2" | Memberikan panduan urutan pengerjaan Tahap 1, contoh struktur respons HTML/JSON untuk endpoint Flask yang kompatibel dengan PaaS (`PORT` env var & `0.0.0.0`), serta checklist verifikasi `venv` dan bukti uji lokal | Menyesuaikan `NAMA_KELOMPOK`, format respons `/` dan `/health` di `app/app.py`, melakukan instalasi `venv` dan pengujian langsung di `http://localhost:5000` pada mesin `Asus17`, mengambil bukti `bukti/01-uji-lokal.png`, serta mencatat hasil dan kendala aktual di `JURNAL.md` |
 | 2026-12-30 | Gemini | "Bantu orientasi Tahap 3 Tugas 12: langkah verifikasi URL publik dan kerangka poin perbandingan tabel Shared Responsibility PaaS (PythonAnywhere) vs IaaS (Tugas 11)" | Memberikan urutan verifikasi endpoint `/` dan `/health`, kerangka poin perbandingan konkret (OS patching, runtime Python, web server, port publik, TLS/HTTPS), serta konsep dasar Shared Responsibility | Menguji langsung URL live `alifrifqipratama.pythonanywhere.com` dan `/health` dari perangkat sendiri, mencocokkan poin perbandingan dengan konfigurasi aktual PythonAnywhere dan Tugas 11, lalu menyusun sendiri tabel serta penjelasan Analisis 2 di `README.md` |
+| 2026-12-30 | Gemini | "Bantu susun outline Tahap 4 (Orang 4) Tugas 12: poin keterbatasan PaaS terhadap library OS/driver kustom dibanding IaaS (Tugas 11), tabel kontribusi, dan checklist Final QA" | Memberikan kerangka poin dampak keterbatasan akses `root`/`apt` di PaaS, kriteria kapan IaaS/kontainer custom lebih tepat, serta daftar periksa Final QA sebelum tagging | Memverifikasi langsung URL publik, keempat screenshot bukti, dan `git log`; menulis Analisis 3 dan Tabel Kontribusi Kelompok di `README.md` sesuai kondisi aktual proyek PythonAnywhere & Tugas 11; mencatat hasil QA serta membuat tag `tugas-12-submit` |
