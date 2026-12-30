@@ -73,3 +73,29 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 - **Health check:** https://alifrifqipratama.pythonanywhere.com/health
 
 ![Aplikasi FoodGo live di browser](bukti/04-app-live.png)
+
+## Analisis 2 — Verifikasi Akses Publik & Perbandingan Tanggung Jawab (PaaS vs IaaS)
+
+### Verifikasi Akses Publik (Tahap 3)
+Dilakukan pengecekan ulang secara mandiri oleh Wirajalu Setyonegoro Wibowo (103072400094) dari perangkat terpisah untuk memastikan aplikasi yang sudah di-deploy di PythonAnywhere benar-benar bisa diakses publik:
+- **`/` (`https://alifrifqipratama.pythonanywhere.com`)**: Bisa dibuka tanpa kendala (`200 OK`), halaman menampilkan judul tugas, daftar anggota Kelompok FoodGo, waktu server saat itu, dan link ke `/health`.
+- **`/health` (`https://alifrifqipratama.pythonanywhere.com/health`)**: Mengembalikan respons `200 OK` berupa JSON yang sesuai (`status: "ok"`, `service: "foodgo-paas-flask"`, data kelompok, serta `timestamp`).
+- **Catatan *Cold Start / Sleep*:** Di *free tier* PythonAnywhere (Beginner), aplikasi langsung merespons tanpa jeda *cold start* yang terasa. Cuma perlu diingat, web app di akun gratis ini punya masa aktif 3 bulan, jadi harus di-*extend* manual lewat dashboard kalau sudah mendekati batas waktu supaya tidak mati sendiri.
+
+### Tabel Perbandingan Tanggung Jawab (Kelompok vs Platform PaaS)
+
+| Komponen | Tanggung Jawab Kelompok (FoodGo) | Tanggung Jawab Platform (PythonAnywhere) | Bedanya dengan IaaS (Tugas 11) |
+|---|---|---|---|
+| **Kode Aplikasi & Dependensi** | Menulis kode Flask (`app/app.py`), mendaftarkan library di `requirements.txt`, dan mengatur file WSGI biar aplikasi terbaca. | Menyediakan ruang eksekusi (*environment*) dan *storage* untuk menjalankan file proyek. | Sama-sama diurus kelompok, tapi di IaaS kemarin kita juga harus siapkan folder dan struktur servernya dari awal. |
+| **OS & *Patching* Keamanan** | Tidak mengurus sama sekali (tidak diberi akses `root`/`sudo`). | Mengurus sistem operasi Linux, pembaruan kernel, dan *security patch* secara berkala. | Di IaaS Tugas 11, kita harus menentukan *image* OS sendiri (`ubuntu:22.04`) dan melakukan update paket sistem secara manual. |
+| **Runtime Python** | Memilih versi Python (3.10) di menu Web dan membuat `venv` lewat *Bash console*. | Sudah menyediakan berbagai versi Python beserta *tool* pendukungnya (`mkvirtualenv`, `pip`) yang tinggal pakai. | Di IaaS, instalasi runtime dan dependensi sistem harus dijalankan sendiri lewat skrip *provisioning*. |
+| **Web Server** | Cukup mengedit file WSGI untuk mengarahkan `sys.path` ke folder `app` dan mengimpor objek `app`. | Mengatur web server, *reverse proxy*, manajemen worker, sampai *routing* request HTTP di belakang layar. | Di IaaS, instalasi dan konfigurasi web server (seperti Nginx/Apache/Gunicorn) sepenuhnya jadi tanggungan kita. |
+| **Manajemen Port Publik** | Tidak perlu buka-tutup port atau setting *firewall*. | Mengatur jaringan, *firewall*, dan mengekspos aplikasi langsung lewat port web standar (80/443). | Di IaaS, kita harus mengatur *port mapping* dan akses jaringan sendiri supaya layanan bisa diakses dari luar. |
+| **TLS/HTTPS & Domain** | Langsung memakai alamat yang diberikan (dan bisa mengaktifkan *Force HTTPS* dari dashboard). | Otomatis menyediakan subdomain (`alifrifqipratama.pythonanywhere.com`) lengkap dengan sertifikat SSL/TLS (HTTPS). | Di IaaS, kalau mau pakai HTTPS harus urus domain dan pasang sertifikat SSL sendiri (misalnya pakai Certbot). |
+
+### Kaitan dengan Model *Shared Responsibility*
+Kalau dikaitkan dengan konsep ***Shared Responsibility***, pembagian kerja antara pengguna dan penyedia *cloud* di PaaS jelas jauh lebih ringan di sisi pengguna dibanding IaaS. Di **IaaS (Tugas 11)**, penyedia cuma mengurus infrastruktur dasarnya saja; mulai dari OS, *patching*, pengaturan port, sampai web server masih harus kita kerjakan sendiri.
+
+Sementara di **PaaS (Tugas 12)** pakai PythonAnywhere, semua urusan di bawah level aplikasi—mulai dari OS, *runtime* Python, web server, manajemen port publik, sampai HTTPS otomatis—sudah diambil alih oleh platform. Kelompok FoodGo tinggal fokus mengurus **kode aplikasi (`app/app.py`), daftar dependensi (`requirements.txt`), data, dan konfigurasi WSGI**. Dampaknya, proses *deploy* jadi jauh lebih ringkas dan kita tidak perlu repot *troubleshooting* konfigurasi server.
+
+---
