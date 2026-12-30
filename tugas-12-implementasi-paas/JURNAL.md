@@ -17,14 +17,28 @@
 - **Kendala lokal & solusi:**
   - Alias `python` di PATH Windows sempat mengarah ke Microsoft Store, sehingga pembuatan virtual environment dilakukan memakai `py -m venv venv` dan pengujian dijalankan menggunakan interpreter di dalam `app/venv`.
 
-## Platform PaaS dipilih
-- Nama platform & alasan: ...
+## Platform PaaS dipilih (Tahap 2 - Orang 2)
+- **Pelaksana (Tahap 2 — Orang 2):** Alif Rifqi Pratama (103072400133)
+- **Nama platform & alasan:** PythonAnywhere (Beginner), karena gratis tanpa kartu kredit. Render dicoba lebih dulu, tetapi meminta kartu saat deploy.
+- **Langkah konfigurasi:**
+  1. Membuka console Bash, lalu `git clone https://github.com/kaizone787/komputasi-awan-dan-terdistribusi`.
+  2. `cd komputasi-awan-dan-terdistribusi/tugas-12-implementasi-paas/app`
+  3. `mkvirtualenv --python=/usr/bin/python3.10 venv`
+  4. `pip install -r requirements.txt` (pengganti Build Command).
+  5. Tab Web: Add a new web app → Manual configuration → Python 3.10.
+  6. Source code: `/home/alifrifqipratama/komputasi-awan-dan-terdistribusi/tugas-12-implementasi-paas/app`
+  7. Virtualenv: `/home/alifrifqipratama/.virtualenvs/venv`
+  8. File WSGI (pengganti Start Command): menambahkan folder app ke `sys.path`, lalu `from app import app as application`.
+  9. Klik Reload.
+- **Bukti:** [`02`](bukti/02-dashboard-config.png), [`03`](bukti/03-build-log.png), [`04`](bukti/04-app-live.png).
 
 ## Kendala saat deploy
-- Error build/start yang ditemui dan cara mengatasinya: ...
+- Repo tidak muncul di daftar Render karena berada di akun GitHub lain; diatasi lewat tab Public Git Repository.
+- Render meminta kartu kredit; diatasi dengan pindah ke PythonAnywhere.
 
 ## Link aplikasi aktif
-- ...
+- https://alifrifqipratama.pythonanywhere.com
+- https://alifrifqipratama.pythonanywhere.com/health
 
 ## Log Penggunaan AI (Level 2)
 

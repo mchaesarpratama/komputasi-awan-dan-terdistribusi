@@ -63,3 +63,13 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 
 - Karena hasil akhirnya adalah link publik yang bisa dicek langsung, dosen/asisten akan mengakses aplikasi kalian **secara langsung saat penilaian** — pastikan tetap aktif (tidak di-sleep karena tidak dipakai lama, atau kalian tahu cara membangunkannya) sampai jadwal penilaian selesai.
 - `JURNAL.md` wajib mencatat langkah konfigurasi apa saja yang dilakukan di dashboard platform (bukan cuma "klik deploy") beserta screenshot tiap langkah penting di `bukti/`.
+
+# Hasil Pengerjaan Kelompok FoodGo
+
+## Analisis 1 — Link Aplikasi Aktif + Screenshot Browser
+
+- **Platform:** PythonAnywhere (Beginner)
+- **URL aplikasi:** https://alifrifqipratama.pythonanywhere.com
+- **Health check:** https://alifrifqipratama.pythonanywhere.com/health
+
+![Aplikasi FoodGo live di browser](bukti/04-app-live.png)
