@@ -98,4 +98,32 @@ Kalau dikaitkan dengan konsep ***Shared Responsibility***, pembagian kerja antar
 
 Sementara di **PaaS (Tugas 12)** pakai PythonAnywhere, semua urusan di bawah level aplikasi—mulai dari OS, *runtime* Python, web server, manajemen port publik, sampai HTTPS otomatis—sudah diambil alih oleh platform. Kelompok FoodGo tinggal fokus mengurus **kode aplikasi (`app/app.py`), daftar dependensi (`requirements.txt`), data, dan konfigurasi WSGI**. Dampaknya, proses *deploy* jadi jauh lebih ringkas dan kita tidak perlu repot *troubleshooting* konfigurasi server.
 
+## Analisis 3 — Keterbatasan PaaS: Library Sistem Operasi Khusus & Kapan IaaS Lebih Tepat
+
+### Apa yang Terjadi jika Aplikasi Butuh Library OS Khusus atau Driver Kustom?
+Pada platform PaaS seperti **PythonAnywhere (Beginner)**, kelompok tidak diberi hak akses `root`/`sudo` dan tidak bisa menjalankan manajer paket OS (seperti `apt install`) secara bebas. Karena itu, apabila aplikasi FoodGo berkembang dan membutuhkan:
+- **Library sistem operasi (C/shared library) atau versi tertentu** yang tidak tersedia di image platform (misalnya dependensi native untuk pengolahan gambar/PDF berat seperti `poppler`, `tesseract`, `libgdal`, atau versi OpenSSL tertentu),
+- **Driver hardware/database kustom** (misalnya driver ODBC proprietary, driver GPU/CUDA untuk inferensi model ML), atau
+- **Ekstensi kernel / layanan sistem latar belakang** (seperti `systemd`, cron sistem penuh, daemon *custom*, atau *firewall/network tuning* level rendah),
+
+maka aplikasi **tidak bisa dipasang atau dijalankan sebagaimana mestinya di PaaS**. Proses instalasi paket Python di `venv` akan gagal saat kompilasi (*build error* karena header/library `.so` tidak ditemukan), atau aplikasi akan crash saat runtime (`ImportError` / `OSError`). Solusi sementara seperti mencari *pre-compiled wheel* pun sering tidak berhasil jika bergantung pada library sistem yang dikunci oleh platform.
+
+### Kapan IaaS atau Kontainer Custom (Tugas 11) Lebih Tepat daripada PaaS?
+Pendekatan **IaaS / kontainer custom** (seperti `Dockerfile` berbasis `ubuntu:22.04` dan `provision.sh` pada Tugas 11) lebih tepat dipilih dibandingkan PaaS ketika:
+1. **Membutuhkan kendali penuh atas OS dan dependensi sistem:** Bebas memilih base OS, menginstal paket `apt`, driver khusus, maupun mengunci versi library native secara presisi agar *reproducible* di semua mesin.
+2. **Menjalankan arsitektur atau proses non-standar:** Misalnya aplikasi membutuhkan *background worker*, *cron job* kustom (seperti skenario backup otomatis terjadwal di Tugas 11), banyak *port* jaringan non-HTTP, atau protokol khusus (TCP/UDP/gRPC).
+3. **Kepatuhan keamanan, isolasi, atau regulasi jaringan:** Organisasi perlu mengatur *firewall*, VPC privat, enkripsi, atau *logging/monitoring* di level host/OS secara mandiri tanpa bergantung pada batasan *multi-tenant* PaaS.
+4. **Efisiensi biaya pada skala besar / kontrol sumber daya ketat:** Saat beban kerja sudah besar dan stabil, VM/kontainer IaaS memberi keleluasaan menentukan spesifikasi CPU, RAM, *storage*, dan penjadwalan sendiri.
+
+Sebaliknya, untuk layanan web standar seperti aplikasi Flask sederhana pada Tugas 12 yang cukup memakai paket Python murni dari PyPI, **PaaS tetap lebih unggul** karena memangkas beban konfigurasi dan pemeliharaan server secara signifikan.
+
+## Tabel Kontribusi Kelompok
+
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| Didit Septa Putra | 103072400071 | Melengkapi `NAMA_KELOMPOK`, route `/` dan `/health` di `app/app.py`; melakukan uji lokal dengan `venv` (`bukti/01-uji-lokal.png`); menulis catatan awal Tahap 1 dan Log Penggunaan AI di `JURNAL.md` |
+| Alif Rifqi Pratama | 103072400133 | Menyiapkan dan melakukan deploy aplikasi Flask ke **PythonAnywhere (Beginner)** tanpa kartu kredit; menyimpan bukti proses deploy (`bukti/02-dashboard-config.png`, `bukti/03-build-log.png`, `bukti/04-app-live.png`); mencatat langkah konfigurasi dashboard & kendala di `JURNAL.md`; menulis **Analisis 1** di `README.md` |
+| Wirajalu Setyonegoro Wibowo | 103072400094 | Memverifikasi akses publik endpoint `/` dan `/health` secara mandiri; menulis **Analisis 2** (tabel perbandingan tanggung jawab Kelompok vs Platform PaaS, kaitan dengan *Shared Responsibility*, dan perbandingan dengan Tugas 11) di `README.md`; mencatat Log Penggunaan AI di `JURNAL.md` |
+| Muhammad Chaesar Pratama | 103072400119 | Menulis **Analisis 3** (dampak kebutuhan library OS khusus/driver kustom di PaaS & kapan IaaS/kontainer custom Tugas 11 lebih tepat) serta **Tabel Kontribusi Kelompok** di `README.md`; melengkapi catatan QA & Log Penggunaan AI di `JURNAL.md`; melakukan verifikasi ulang URL publik, Final QA, dan membuat git tag `tugas-12-submit` |
+
 ---
